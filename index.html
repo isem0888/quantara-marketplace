@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantara Marketplace — Verified Trading Strategies</title>
+  <meta name="description" content="The Home of Verified Trading Strategies. 28 audited fund managers. Connect your wallet and invest with full transparency." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- Aurora canvas -->
+<canvas id="aurora-canvas"></canvas>
+<div class="noise"></div>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="logo" aria-label="Quantara Marketplace">
+      <div class="logo-mark">Q</div>
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <span class="logo-name">Quantara</span>
+      </div>
+      <span class="logo-sub">Marketplace</span>
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#traders" data-i18n="nav.traders">Traders</a></li>
+      <li><a href="#trust" data-i18n="nav.trust">Trust Protocol</a></li>
+      <li><a href="#invest" data-i18n="nav.howto">How to Invest</a></li>
+      <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
+      <li><a href="dashboard.html" class="nav-dashboard-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a></li>
+    </ul>
+
+    <div class="nav-right">
+      <!-- Language Switcher -->
+      <div class="lang-switcher" id="lang-switcher">
+        <button class="lang-btn" id="lang-btn" aria-label="Select language">
+          <span class="lang-flag" id="current-flag">🇬🇧</span>
+          <span id="current-lang-code" style="font-size:13px;font-weight:600">EN</span>
+          <span class="lang-arrow">▾</span>
+        </button>
+        <div class="lang-dropdown" id="lang-dropdown">
+          <!-- filled by JS -->
+        </div>
+      </div>
+
+      <button class="wallet-btn" id="wallet-btn">
+        <span class="wallet-icon">⬡</span>
+        <span data-i18n="btn.connect">Connect Wallet</span>
+      </button>
+    </div>
+
+    <button class="burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero" id="home">
+  <div class="container hero-inner">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      <span data-i18n="hero.badge">Live · 28 Verified Traders · $47M+ AUM</span>
+    </div>
+
+    <h1 class="hero-title">
+      <span data-i18n="hero.line1">The Home of</span><br>
+      <em class="hero-em" data-i18n="hero.line2">Verified Trading</em><br>
+      <span data-i18n="hero.line3">Strategies</span>
+    </h1>
+
+    <p class="hero-sub" data-i18n="hero.sub">
+      Connect your wallet. Choose a verified manager. Watch your capital grow.
+    </p>
+
+    <div class="hero-cta">
+      <a href="#traders" class="btn btn-primary btn-xl">
+        <span data-i18n="btn.explore">Explore Traders</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <button class="btn btn-ghost btn-xl" id="hero-wallet-btn">
+        <span style="font-size:18px">⬡</span>
+        <span data-i18n="btn.connect">Connect Wallet</span>
+      </button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="hstat-val" data-count="47200000" data-compact="1">$47.2M</div>
+        <div class="hstat-key" data-i18n="stat.aum">Platform AUM</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-val" data-count="12884">12,884</div>
+        <div class="hstat-key" data-i18n="stat.investors">Active Investors</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-val" data-count="28">28</div>
+        <div class="hstat-key" data-i18n="stat.traders">Verified Traders</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-val" style="font-size:clamp(22px,3vw,32px)">9.3–13.7%<span style="font-size:14px;font-weight:500;color:var(--cyan)">/mo</span></div>
+        <div class="hstat-key">Avg Investor Return</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:2px;letter-spacing:.04em">Live since Jul 2024</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-mouse"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- ═══════════════ TICKER ═══════════════ -->
+<div class="ticker-section">
+  <div class="ticker-track" id="ticker-track">
+    <!-- filled by JS -->
+  </div>
+</div>
+
+<!-- ═══════════════ TRADERS ═══════════════ -->
+<section class="section" id="traders">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag" data-i18n="traders.tag">28 VERIFIED TRADERS</div>
+      <h2 class="section-title" data-i18n="traders.title">Meet Your Fund Managers</h2>
+      <p class="section-sub" data-i18n="traders.sub">Identity-verified, exchange-audited, performance-tracked in real time</p>
+    </div>
+
+    <div class="traders-filters reveal reveal-delay-1" id="traders-filters">
+      <div class="filter-group">
+        <span class="filter-group-label">SHOW</span>
+        <button class="filt active" data-filter="all">All Traders</button>
+        <button class="filt filt-risk" data-filter="low-risk">🛡️ Low Risk</button>
+        <button class="filt filt-risk" data-filter="high-yield">🔥 High Yield</button>
+        <button class="filt filt-risk" data-filter="most-investors">👥 Most Investors</button>
+        <button class="filt" data-filter="institutional">Institutional</button>
+      </div>
+      <div class="filter-group">
+        <span class="filter-group-label">COIN</span>
+        <button class="filt filt-coin usdt" data-filter="USDT">₮ USDT</button>
+        <button class="filt filt-coin eth" data-filter="ETH">Ξ ETH</button>
+        <button class="filt filt-coin btc" data-filter="BTC">₿ BTC</button>
+        <button class="filt filt-coin bnb" data-filter="BNB">◈ BNB</button>
+      </div>
+    </div>
+
+    <div class="traders-grid" id="traders-grid">
+      <!-- rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TRUST PROTOCOL ═══════════════ -->
+<section class="section section-dark trust-section" id="trust">
+  <div class="container">
+    <div class="section-head section-head-centered reveal">
+      <div class="section-tag" data-i18n="trust.tag">QUANTARA VAULT PROTOCOL</div>
+      <div class="trust-shield">
+        <div class="shield-icon">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polyline points="9 12 11 14 15 10"/>
+          </svg>
+        </div>
+      </div>
+      <h2 class="section-title" data-i18n="trust.title">Your Funds. Your Control. Always.</h2>
+      <p class="section-sub" data-i18n="trust.sub">
+        The Quantara Vault Protocol ensures managers can trade — but never steal.
+      </p>
+    </div>
+
+    <div class="trust-grid">
+      <div class="trust-step reveal reveal-delay-1">
+        <span class="trust-step-num">STEP 01</span>
+        <div class="trust-step-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <h3 data-i18n="trust.s1.title">Connect Your Wallet</h3>
+        <p data-i18n="trust.s1.desc">Connect MetaMask, WalletConnect or Coinbase Wallet. You keep your keys.</p>
+      </div>
+      <div class="trust-step reveal reveal-delay-2">
+        <span class="trust-step-num">STEP 02</span>
+        <div class="trust-step-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h3 data-i18n="trust.s2.title">Personal Vault Created</h3>
+        <p data-i18n="trust.s2.desc">A smart contract vault is deployed for you. Only you can withdraw from it.</p>
+      </div>
+      <div class="trust-step reveal reveal-delay-3">
+        <span class="trust-step-num">STEP 03</span>
+        <div class="trust-step-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <h3 data-i18n="trust.s3.title">Manager Gets Signal Rights</h3>
+        <p data-i18n="trust.s3.desc">Manager submits trade signals only — no withdrawal access to your vault.</p>
+      </div>
+      <div class="trust-step reveal reveal-delay-1">
+        <span class="trust-step-num">STEP 04</span>
+        <div class="trust-step-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+            <path d="M7 9h1m4-2v4m4-2h1" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3 data-i18n="trust.s4.title">Trades Execute On-Chain</h3>
+        <p data-i18n="trust.s4.desc">Vault executes on pre-approved exchanges only. Every trade is on-chain.</p>
+      </div>
+      <div class="trust-step reveal reveal-delay-2">
+        <span class="trust-step-num">STEP 05</span>
+        <div class="trust-step-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <h3 data-i18n="trust.s5.title">Profits Auto-Split</h3>
+        <p data-i18n="trust.s5.desc">Your share stays in vault. Manager fee auto-sent to them — by contract.</p>
+      </div>
+      <div class="trust-step reveal reveal-delay-3">
+        <span class="trust-step-num">STEP 06</span>
+        <div class="trust-step-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+        </div>
+        <h3 data-i18n="trust.s6.title">Exit Anytime</h3>
+        <p data-i18n="trust.s6.desc">Withdraw 100% of your capital + profits at any moment. No lock-ups.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ HOW IT WORKS ═══════════════ -->
+<section class="section" id="invest">
+  <div class="container">
+    <div class="section-head section-head-centered reveal">
+      <div class="section-tag" data-i18n="how.tag">HOW IT WORKS</div>
+      <h2 class="section-title" data-i18n="how.title">Start Investing in 3 Steps</h2>
+    </div>
+
+    <div class="how-steps">
+      <div class="how-step reveal reveal-delay-1">
+        <div class="how-num">1</div>
+        <h3 data-i18n="how.s1.title">Connect Wallet</h3>
+        <p data-i18n="how.s1.desc">Link your crypto wallet securely. No registration, no email required.</p>
+      </div>
+      <div class="how-step reveal reveal-delay-2">
+        <div class="how-num">2</div>
+        <h3 data-i18n="how.s2.title">Choose a Trader</h3>
+        <p data-i18n="how.s2.desc">Browse 28 verified managers. Filter by risk, return, or exchange.</p>
+      </div>
+      <div class="how-step reveal reveal-delay-3">
+        <div class="how-num">3</div>
+        <h3 data-i18n="how.s3.title">Allocate & Earn</h3>
+        <p data-i18n="how.s3.desc">Set your allocation. Smart contract handles everything. Withdraw anytime.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PRICING ═══════════════ -->
+<section class="section section-dark" id="pricing">
+  <div class="container">
+    <div class="section-head section-head-centered reveal">
+      <div class="section-tag" data-i18n="pricing.tag">PRICING</div>
+      <h2 class="section-title" data-i18n="pricing.title">Transparent Fees</h2>
+      <p class="section-sub" data-i18n="pricing.sub">No hidden charges. Pay only when you profit.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Free -->
+      <div class="price-card reveal reveal-delay-1">
+        <div>
+          <div class="price-tier" data-i18n="pricing.free">Free</div>
+          <div class="price-big">$0<span data-i18n="pricing.mo">/mo</span></div>
+        </div>
+        <ul class="price-features">
+          <li class="price-feat on"><span class="price-feat-icon">✓</span> Browse all 28 traders</li>
+          <li class="price-feat on"><span class="price-feat-icon">✓</span> View public statistics</li>
+          <li class="price-feat on"><span class="price-feat-icon">✓</span> Leaderboard access</li>
+          <li class="price-feat on"><span class="price-feat-icon">✓</span> Follow up to 5 traders</li>
+          <li class="price-feat off"><span class="price-feat-icon">✗</span> AI Portfolio analysis</li>
+          <li class="price-feat off"><span class="price-feat-icon">✗</span> Full trade history</li>
+          <li class="price-feat off"><span class="price-feat-icon">✗</span> Risk reports</li>
+        </ul>
+        <button class="btn btn-outline btn-full" onclick="openWalletModal()">Get Started Free</button>
+      </div>
+
+      <!-- Pro -->
+      <div class="price-card featured reveal reveal-delay-2">
+        <div>
+          <div class="price-tier" data-i18n="pricing.pro">Pro</div>
+          <div class="price-big">$19<span data-i18n="pricing.mo">/mo</span></div>
+        </div>
+        <ul class="price-features">
+          <li class="price-feat on"><span class="price-feat-icon">✓</span> Everything in Free</li>
+          <li class="price-feat on"><span class="price-feat-icon">✓</span> Advanced analytics</li>
+          <li class="price-feat on"><span class="price-feat-icon">✓</span> Full trade history</li>
+          <li class="price-feat on"><span class="price-feat-icon">✓</span> Unlimited follows</li>
+          <li class="price-feat on"><span class="price-feat-icon">✓</span> Email + push alerts</li>
+          <li class="price-feat off"><span class="price-feat-icon">✗</span> AI Copilot</li>
+          <li class="price-feat off"><span class="price-feat-icon">✗</span> Risk portfolio</li>
+        </ul>
+        <button class="btn btn-primary btn-full" onclick="openWalletModal()">Start Pro</button>
+      </div>
+
+      <!-- Elite -->
+      <div class="price-card reveal reveal-delay-3">
+        <div>
+          <div class="price-tier" data-i18n="pricing.elite">Elite</div>
+          <div class="price-big">$99<span data-i18n="pricing.mo">/mo</span></div>
+        </div>
+        <ul class="price-features">
+          <li class="price-feat on"><span class="price-feat-icon">✓</span> Everything in Pro</li>
+          <li class="price-feat on"><span class="price-feat-icon">✓</span> AI Copilot portfolio</li>
+          <li class="price-feat on"><span class="price-feat-icon">✓</span> Full risk analysis</li>
+          <li class="price-feat on"><span class="price-feat-icon">✓</span> Priority support</li>
+          <li class="price-feat on"><span class="price-feat-icon">✓</span> API access</li>
+          <li class="price-feat on"><span class="price-feat-icon">✓</span> Institutional reports</li>
+          <li class="price-feat on"><span class="price-feat-icon">✓</span> Custom risk alerts</li>
+        </ul>
+        <button class="btn btn-gold btn-full" onclick="openWalletModal()">Go Elite</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo" style="margin-bottom:16px;display:inline-flex">
+          <div class="logo-mark">Q</div>
+          <span class="logo-name" style="margin-left:8px">Quantara</span>
+        </a>
+        <p data-i18n="footer.tagline">The Home of Verified Trading Strategies</p>
+      </div>
+      <div class="footer-links-grid">
+        <div class="footer-col">
+          <div class="footer-col-title">Platform</div>
+          <a href="#traders">Traders</a>
+          <a href="#trust">Trust Protocol</a>
+          <a href="#invest">How to Invest</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">For Managers</div>
+          <a href="#">List Your Strategy</a>
+          <a href="#">Verification Process</a>
+          <a href="#">Promote Strategy</a>
+          <a href="#">API Documentation</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Legal</div>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Risk Disclaimer</a>
+          <a href="#">Compliance</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Quantara Marketplace. All rights reserved.</span>
+      <em data-i18n="footer.legal">Trading involves risk. Past performance is not indicative of future results.</em>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════ TRADER MODAL ═══════════════ -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="trader-modal">
+    <div class="modal-head" id="modal-head">
+      <!-- filled by JS -->
+    </div>
+    <div class="modal-body" id="modal-body">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ WALLET MODAL ═══════════════ -->
+<div class="wallet-overlay" id="wallet-overlay">
+  <div class="wallet-modal" style="position:relative">
+    <button onclick="closeWalletModal()" style="position:absolute;top:16px;right:16px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer">✕</button>
+    <h2 data-i18n="wallet.title">Connect Your Wallet</h2>
+    <p data-i18n="wallet.sub">Choose your preferred wallet to get started</p>
+    <div class="wallet-options">
+      <div class="wallet-opt" onclick="connectMetaMask()">
+        <span class="wallet-opt-icon">🦊</span>
+        <div class="wallet-opt-info"><strong>MetaMask</strong><span>Browser extension wallet</span></div>
+      </div>
+      <div class="wallet-opt" onclick="connectWalletConnect()">
+        <span class="wallet-opt-icon">🔗</span>
+        <div class="wallet-opt-info"><strong>WalletConnect</strong><span>Connect via QR code</span></div>
+      </div>
+      <div class="wallet-opt" onclick="connectCoinbase()">
+        <span class="wallet-opt-icon">🔵</span>
+        <div class="wallet-opt-info"><strong>Coinbase Wallet</strong><span>Coinbase smart wallet</span></div>
+      </div>
+      <div class="wallet-opt" onclick="connectTrust()">
+        <span class="wallet-opt-icon">🛡️</span>
+        <div class="wallet-opt-info"><strong>Trust Wallet</strong><span>Multi-chain mobile wallet</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CHAT MODAL ═══════════════ -->
+<div class="chat-overlay" id="chat-overlay">
+  <div class="chat-modal">
+
+    <!-- Chat Header -->
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <div class="chat-avatar" id="chat-trader-avatar"></div>
+        <div class="chat-header-info">
+          <div class="chat-trader-name" id="chat-trader-name">Trader</div>
+          <div class="chat-trader-meta">
+            <span class="chat-online-dot"></span>
+            <span id="chat-trader-status">Verified Trader</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-top:1px" id="chat-trader-strategy"></div>
+        </div>
+      </div>
+      <div class="chat-header-right">
+        <a id="chat-twitter-link" href="#" target="_blank" rel="noopener" class="chat-x-btn" style="display:none" onclick="event.stopPropagation()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.738l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          Open on X
+        </a>
+        <button class="chat-close-btn" onclick="closeChat()">✕</button>
+      </div>
+    </div>
+
+    <!-- Chat Notice -->
+    <div class="chat-notice">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Messages are AI-assisted previews. For direct contact, use X/Twitter or invest to unlock priority support.
+    </div>
+
+    <!-- Chat Feed -->
+    <div class="chat-feed" id="chat-feed"></div>
+
+    <!-- Chat Input -->
+    <div class="chat-input-row">
+      <input
+        id="chat-input"
+        class="chat-input"
+        type="text"
+        placeholder="Ask about strategy, risk, APR, withdrawals…"
+        maxlength="300"
+        autocomplete="off"
+      />
+      <button id="chat-send-btn" class="chat-send-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Account Panel Overlay -->
+<div class="account-panel-overlay" id="account-panel" onclick="if(event.target===this)closeAccountPanel()">
+  <div class="account-panel-inner">
+    <div class="ap-header">
+      <div class="ap-title">My Wallet</div>
+      <button class="ap-close" onclick="closeAccountPanel()">✕</button>
+    </div>
+    <div class="ap-address-row">
+      <div class="ap-address-label">Connected Address</div>
+      <div class="ap-address-val" id="ap-address">—</div>
+      <button class="ap-copy-btn" onclick="copyAddress()" title="Copy address">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </button>
+    </div>
+    <div class="ap-total-row">
+      <span>Total Portfolio Value</span>
+      <strong class="ap-total-usd" id="ap-total-usd">Loading…</strong>
+    </div>
+    <div class="ap-balances" id="ap-balances">
+      <!-- filled by wallet.js -->
+    </div>
+    <div class="ap-actions">
+      <button class="btn btn-ghost" onclick="refreshBalance()" style="flex:1">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        Refresh
+      </button>
+      <button class="btn btn-outline" onclick="disconnectWallet()" style="flex:1;border-color:rgba(244,63,94,0.4);color:#F43F5E">
+        Disconnect
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.1/ethers.umd.min.js"></script>
+<script src="js/traders.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/wallet.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

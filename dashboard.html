@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investor Dashboard — Quantara Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<canvas id="aurora-canvas"></canvas>
+<div class="noise"></div>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo" aria-label="Quantara Marketplace">
+      <div class="logo-mark">Q</div>
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <span class="logo-name">Quantara</span>
+      </div>
+      <span class="logo-sub">Marketplace</span>
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html#traders">Traders</a></li>
+      <li><a href="index.html#trust">Trust Protocol</a></li>
+      <li><a href="index.html#invest">How to Invest</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="dashboard.html" class="nav-dashboard-link" style="color:#A78BFA">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="dash-wallet-status">
+        <span class="dash-wallet-dot"></span>
+        <span id="dash-wallet-addr" style="font-size:13px;color:var(--muted);font-family:'JetBrains Mono',monospace;display:none"></span>
+        <span id="dash-wallet-placeholder" style="font-size:13px;color:var(--muted)">Not connected</span>
+      </div>
+      <a href="index.html" class="btn btn-ghost" style="font-size:13px;padding:8px 16px">
+        ← Back to Marketplace
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ DASHBOARD ═══════════════ -->
+<div class="dash-wrap">
+  <div class="container">
+
+    <!-- ── Page Header ── -->
+    <div class="dash-header">
+      <div>
+        <div class="dash-greeting">Good evening, Investor</div>
+        <h1 class="dash-title">Portfolio Dashboard</h1>
+        <p style="color:var(--muted);font-size:14px;margin-top:4px">Last updated: <span id="dash-time"></span></p>
+      </div>
+      <div class="dash-header-actions">
+        <button class="btn btn-ghost btn-sm" onclick="refreshDash()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Refresh
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="showDepositModal()">
+          + Deposit
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Top KPI Cards ── -->
+    <div class="kpi-row">
+      <div class="kpi-card reveal">
+        <div class="kpi-label">Total Portfolio Value</div>
+        <div class="kpi-val" id="kpi-total">$0</div>
+        <div class="kpi-change pos">+$4,820 <span>(+12.3% this month)</span></div>
+        <div class="kpi-sparklet" id="kpi-spark-total"></div>
+      </div>
+      <div class="kpi-card reveal reveal-delay-1">
+        <div class="kpi-label">Total PnL (All Time)</div>
+        <div class="kpi-val text-green" id="kpi-pnl">+$0</div>
+        <div class="kpi-change pos">+$1,240 since last week</div>
+        <div class="kpi-sparklet" id="kpi-spark-pnl"></div>
+      </div>
+      <div class="kpi-card reveal reveal-delay-2">
+        <div class="kpi-label">Active Strategies</div>
+        <div class="kpi-val text-cyan" id="kpi-active">3</div>
+        <div class="kpi-change">Across 3 exchanges</div>
+        <div class="kpi-icons" id="kpi-strategy-icons"></div>
+      </div>
+      <div class="kpi-card reveal reveal-delay-3">
+        <div class="kpi-label">Weighted APR</div>
+        <div class="kpi-val text-gold" id="kpi-apr">74.2%</div>
+        <div class="kpi-change pos">+8.1% vs market avg</div>
+        <div style="margin-top:8px">
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:74%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Main Content Grid ── -->
+    <div class="dash-grid">
+
+      <!-- ── Equity Curve ── -->
+      <div class="dash-card dash-card-wide reveal">
+        <div class="dash-card-header">
+          <div class="dash-card-title">Equity Curve</div>
+          <div class="timeframe-tabs">
+            <button class="tf-tab active" onclick="setTimeframe('1M',this)">1M</button>
+            <button class="tf-tab" onclick="setTimeframe('3M',this)">3M</button>
+            <button class="tf-tab" onclick="setTimeframe('6M',this)">6M</button>
+            <button class="tf-tab" onclick="setTimeframe('1Y',this)">1Y</button>
+          </div>
+        </div>
+        <canvas id="equity-chart" height="200"></canvas>
+        <div class="equity-meta">
+          <div class="equity-meta-item">
+            <span>Initial Deposit</span>
+            <strong>$50,000</strong>
+          </div>
+          <div class="equity-meta-item">
+            <span>Current Value</span>
+            <strong class="text-green">$69,420</strong>
+          </div>
+          <div class="equity-meta-item">
+            <span>Max Drawdown</span>
+            <strong class="text-red">-8.4%</strong>
+          </div>
+          <div class="equity-meta-item">
+            <span>Best Month</span>
+            <strong class="text-green">+11.2%</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Allocation Pie ── -->
+      <div class="dash-card reveal reveal-delay-1">
+        <div class="dash-card-header">
+          <div class="dash-card-title">Allocation</div>
+        </div>
+        <canvas id="alloc-chart" width="200" height="200"></canvas>
+        <div class="alloc-legend" id="alloc-legend"></div>
+      </div>
+
+    </div>
+
+    <!-- ── Active Strategies Table ── -->
+    <div class="dash-card reveal" style="margin-bottom:32px">
+      <div class="dash-card-header">
+        <div class="dash-card-title">Active Strategies</div>
+        <a href="index.html#traders" class="btn btn-ghost btn-sm">+ Add Strategy</a>
+      </div>
+      <div class="strat-table-wrap">
+        <table class="strat-table" id="strat-table">
+          <thead>
+            <tr>
+              <th>Manager</th>
+              <th>Strategy</th>
+              <th>Invested</th>
+              <th>Current Value</th>
+              <th>PnL</th>
+              <th>PnL %</th>
+              <th>APR</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="strat-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── Bottom Row ── -->
+    <div class="dash-bottom-row">
+
+      <!-- PnL by Month -->
+      <div class="dash-card reveal">
+        <div class="dash-card-header">
+          <div class="dash-card-title">Monthly PnL</div>
+        </div>
+        <canvas id="monthly-chart" height="160"></canvas>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="dash-card reveal reveal-delay-1">
+        <div class="dash-card-header">
+          <div class="dash-card-title">Recent Activity</div>
+        </div>
+        <div class="activity-list" id="activity-list"></div>
+      </div>
+
+      <!-- Risk Overview -->
+      <div class="dash-card reveal reveal-delay-2">
+        <div class="dash-card-header">
+          <div class="dash-card-title">Risk Overview</div>
+        </div>
+        <div class="risk-overview" id="risk-overview"></div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════ DEPOSIT MODAL ═══════════════ -->
+<div class="modal-overlay" id="deposit-overlay" onclick="if(event.target===this)closeDepositModal()">
+  <div class="modal deposit-modal">
+    <div class="modal-head" style="display:flex;align-items:center;justify-content:space-between;padding:24px 28px;border-bottom:1px solid var(--border)">
+      <h2 style="font-size:20px">Deposit to Strategy</h2>
+      <button class="modal-close-btn" onclick="closeDepositModal()">✕</button>
+    </div>
+    <div style="padding:28px">
+      <p style="color:var(--muted);font-size:14px;margin-bottom:20px">Funds go into your personal non-custodial vault. Only you can withdraw.</p>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div>
+          <label style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px;display:block">Strategy</label>
+          <select id="deposit-strategy" style="width:100%;background:var(--surface);border:1px solid var(--border-2);border-radius:10px;padding:12px 14px;color:var(--white);font-size:14px;font-family:inherit">
+            <option>Viktor Sorokin — Quantum Alpha AI (USDT)</option>
+            <option>Elena Marchetti — Ether Flow Protocol (ETH)</option>
+            <option>James Whitmore — Treasury Alpha BTC (BTC)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px;display:block">Amount</label>
+          <input id="deposit-amount" type="number" placeholder="0.00" style="width:100%;background:var(--surface);border:1px solid var(--border-2);border-radius:10px;padding:12px 14px;color:var(--white);font-size:16px;font-family:inherit;font-weight:600" />
+        </div>
+        <button class="btn btn-primary" style="width:100%;padding:14px" onclick="closeDepositModal();showToast('Deposit initiated — confirm in wallet')">
+          Confirm Deposit via Vault
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.1/ethers.umd.min.js"></script>
+<script src="js/traders.js"></script>
+<script src="js/wallet.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
